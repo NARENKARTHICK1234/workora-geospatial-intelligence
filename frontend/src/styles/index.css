@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #040914;
+    color: #e2e8f0;
+  }
+
+  /* Custom sleek scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(7, 16, 34, 0.7);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.65);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(9, 20, 44, 0.76), rgba(6, 13, 30, 0.66));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow: 0 10px 36px rgba(2, 6, 23, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel-hover {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .glass-panel-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 238, 0.38);
+    box-shadow: 0 14px 40px rgba(2, 8, 28, 0.7), 0 0 24px rgba(34, 211, 238, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-input {
+    background: rgba(7, 17, 38, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #f1f5f9;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .glass-input:focus {
+    outline: none;
+    border-color: rgba(34, 211, 238, 0.6);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+  }
+  .glass-input option {
+    background: #071022;
+    color: #f1f5f9;
+  }
+
+  .gradient-text-cyan {
+    background: linear-gradient(90deg, #67e8f9 0%, #38bdf8 48%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Floating ambient particles */
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(18px, -28px, 0) scale(1.25);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-10px, -56px, 0) scale(0.9);
+    opacity: 0.12;
+  }
+}
+
+@keyframes slowDrift {
+  0%, 100% {
+    transform: scale(1.06) translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-8px, -6px, 0);
+  }
+}
+
+.particle-dot {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: floatParticle var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.bg-slow-drift {
+  animation: slowDrift 28s ease-in-out infinite;
+}
+
+/* Subtle range input styling */
+input[type='range'].zephyr-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(51, 65, 85, 0.75);
+  outline: none;
+}
+input[type='range'].zephyr-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+  cursor: pointer;
+  border: 2px solid #e0f2fe;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+}
+
+/* Custom Leaflet dark theme popups & tooltips */
+.leaflet-container {
+  background: #060d1f !important;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(8, 19, 41, 0.94) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.75) !important;
+}
+.leaflet-tooltip {
+  background: rgba(8, 19, 41, 0.94) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  border-radius: 10px !important;
+  padding: 8px 11px !important;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.68) !important;
+}
+.leaflet-tooltip-top:before {
+  border-top-color: rgba(56, 189, 248, 0.35) !important;
+}
+.leaflet-control-zoom a {
+  background: rgba(8, 19, 41, 0.9) !important;
+  color: #cbd5e1 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+.leaflet-control-zoom a:hover {
+  background: rgba(14, 34, 68, 0.95) !important;
+  color: #22d3ee !important;
+}
+
+/* Marker cluster custom dark glow */
+.zephyr-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #f8fafc;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  border: 2px solid rgba(103, 232, 249, 0.75);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.85) 0%, rgba(79, 70, 229, 0.82) 100%);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.5);
+}
+.zephyr-cluster-under {
+  border-color: rgba(251, 146, 60, 0.85);
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.88) 0%, rgba(168, 85, 247, 0.82) 100%);
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.45);
+}
+
+/* Perspective wrapper for 3D India Overview */
+.perspective-stage {
+  perspective: 1100px;
+}
+.tilt-india-plane {
+  transform: rotateX(18deg) rotateZ(-4deg);
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilt-india-plane:hover {
+  transform: rotateX(10deg) rotateZ(-1deg);
+}
